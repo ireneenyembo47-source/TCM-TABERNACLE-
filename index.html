@@ -4,9 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TCM TABERNACLE</title>
-<link rel="icon" type="image/png" href="TCM_TABERNACLE_icone_rond.png">
-<link rel="apple-touch-icon" href="TCM_TABERNACLE_icone_rond.png">
+
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -14,6 +17,56 @@ body {
     color: #17243a;
 }
 
+/* ÉCRAN DE DÉMARRAGE */
+#ecran-demarrage {
+    position: fixed;
+    inset: 0;
+    background: #082b55;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease;
+}
+
+#ecran-demarrage img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    border-radius: 50%;
+    animation: tourner 3s linear infinite;
+}
+
+#ecran-demarrage h1 {
+    font-size: 24px;
+    margin: 25px 15px 10px;
+}
+
+#ecran-demarrage p {
+    font-size: 16px;
+    margin: 5px;
+}
+
+.chargement {
+    width: 40px;
+    height: 40px;
+    border: 4px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: tourner 1s linear infinite;
+    margin-top: 25px;
+}
+
+@keyframes tourner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* PAGE PRINCIPALE */
 header {
     background: #1769c2;
     color: white;
@@ -23,17 +76,21 @@ header {
     gap: 15px;
 }
 
-
 .logo {
     width: 70px;
     height: 70px;
     object-fit: contain;
     border-radius: 50%;
     animation: tourner 2s linear infinite;
-    }
+}
 
-@keyframes tourner {
-    to { transform: rotate(360deg); }
+header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+header p {
+    margin-bottom: 0;
 }
 
 main {
@@ -56,13 +113,31 @@ button {
     border-radius: 8px;
     font-size: 16px;
 }
+
+button:active {
+    opacity: 0.8;
+}
 </style>
 </head>
 
 <body>
 
+<!-- ÉCRAN DE DÉMARRAGE -->
+<div id="ecran-demarrage">
+    <img src="TCM_TABERNACLE_icone_rond.png" alt="Logo TCM">
+
+    <h1>TABERNACLE CHRÉTIEN DE MUSOSHI</h1>
+
+    <p>La parole de Dieu pour tous</p>
+
+    <div class="chargement"></div>
+</div>
+
+<!-- PAGE PRINCIPALE -->
 <header>
-    <img src="TCM_TABERNACLE_icone_rond.png" alt="Logo TCM" class="logo">
+    <img src="TCM_TABERNACLE_icone_rond.png"
+         alt="Logo TCM" class="logo">
+
     <div>
         <h2>TCM TABERNACLE</h2>
         <p>La parole de Dieu pour tous</p>
@@ -79,6 +154,7 @@ button {
 <section>
     <h2>Rubrique A : Prédications vidéo</h2>
     <p>Retrouvez ici nos prédications sur YouTube.</p>
+
     <button onclick="window.open('https://youtube.com/@tabernaclechretiendemusosh9687?si=PdPTE1V9_mHoyCOU','_blank')">
         Voir les vidéos
     </button>
@@ -87,14 +163,27 @@ button {
 <section>
     <h2>Rubrique B : Audios des prédications</h2>
     <p>Retrouvez les audios de nos enseignements.</p>
-   <button onclick="window.open('https://chat.whatsapp.com/DwLpIveAmry2EAEjbKdNnj?s=cl&p=a&iam=2','_blank')">
-    Accéder à WhatsApp
-</button>
-        
-    
+
+    <button onclick="window.open('https://chat.whatsapp.com/DwLpIveAmry2EAEjbKdNnj?s=cl&p=a&iam=2','_blank')">
+        Accéder à WhatsApp
+    </button>
 </section>
 
 </main>
 
+<script>
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        const ecran = document.getElementById("ecran-demarrage");
+        ecran.style.opacity = "0";
+
+        setTimeout(function() {
+            ecran.style.display = "none";
+        }, 800);
+
+    }, 3000);
+});
+</script>
+
 </body>
-  </html>
+    </html>
