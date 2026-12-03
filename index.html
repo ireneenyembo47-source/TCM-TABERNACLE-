@@ -182,10 +182,8 @@ button:active {
 </header>
 
 
-<button class="menu-bouton"
-onclick="document.getElementById('menu-contenu').style.display =
-document.getElementById('menu-contenu').style.display === 'block' ? 'none' : 'block'">
-☰ MENU
+<button class="menu-bouton" onclick="ouvrirMenu()">
+    ☰ MENU
 </button>
 
 <div id="menu-contenu" class="menu-contenu">
@@ -242,6 +240,16 @@ ville de Kasumbalesa, République démocratique du Congo.</p>
 </main>
 
 <script>
+function ouvrirMenu() {
+    const menu = document.getElementById('menu-contenu');
+
+    if (menu.style.display === 'block') {
+        menu.style.display = 'none';
+    } else {
+        menu.style.display = 'block';
+    }
+}
+
 window.addEventListener("load", function() {
     setTimeout(function() {
         const ecran = document.getElementById("ecran-demarrage");
@@ -250,7 +258,6 @@ window.addEventListener("load", function() {
         setTimeout(function() {
             ecran.style.display = "none";
         }, 800);
-
     }, 3000);
 });
 </script>
