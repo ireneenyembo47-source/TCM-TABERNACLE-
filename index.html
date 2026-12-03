@@ -17,7 +17,7 @@ body {
     color: #17243a;
 }
 
-/* ÉCRAN DE DÉMARRAGE */
+/* ECRAN DE DEMARRAGE */
 #ecran-demarrage {
     position: fixed;
     inset: 0;
@@ -37,17 +37,15 @@ body {
     height: 130px;
     object-fit: contain;
     border-radius: 50%;
-    animation: faible lumière blanche derrière qui clignote;
+    animation: tourner 5s linear infinite;
 }
 
 #ecran-demarrage h1 {
     font-size: 24px;
-    margin: 25px 15px 10px;
 }
 
 #ecran-demarrage p {
     font-size: 16px;
-    margin: 5px;
 }
 
 .chargement {
@@ -56,7 +54,7 @@ body {
     border: 4px solid white;
     border-top-color: transparent;
     border-radius: 50%;
-    animation: faible lumière blanche derrière qui clignote;
+    animation: tourner 1s linear infinite;
     margin-top: 25px;
 }
 
@@ -66,7 +64,7 @@ body {
     }
 }
 
-/* PAGE PRINCIPALE */
+/* EN-TETE */
 header {
     background: #1769c2;
     color: white;
@@ -74,6 +72,8 @@ header {
     display: flex;
     align-items: center;
     gap: 15px;
+    position: relative;
+    min-height: 120px;
 }
 
 .logo {
@@ -84,11 +84,9 @@ header {
     border: 3px solid white;
     padding: 3px;
     background: white;
-    box-shadow: 0 0 12px rgba(255,255,255,0.9);
     animation: tourner 5s linear infinite;
     flex-shrink: 0;
-    }
-
+}
 
 header h2 {
     margin: 0;
@@ -99,40 +97,18 @@ header p {
     margin-bottom: 0;
 }
 
-main {
-    padding: 20px;
-}
-
-section {
-    background: white;
-    padding: 20px;
-    margin: 18px 0;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px #0002;
-}
-
-button {
-    background: #1769c2;
+/* BOUTON TROIS POINTS */
+.menu-bouton {
+    background: transparent;
     color: white;
     border: none;
-    padding: 12px 18px;
-    border-radius: 8px;
-    font-size: 16px;
-}
-
-button:active {
-    opacity: 0.8;
-}
-    .menu-bouton {
-    background: #082b55;
-    color: white;
-    font-size: 25px;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 8px;
+    font-size: 35px;
+    padding: 5px 12px;
     cursor: pointer;
+    margin-left: auto;
 }
 
+/* MENU DEROULANT */
 .menu-contenu {
     display: none;
     background: #082b55;
@@ -154,113 +130,466 @@ button:active {
 
 .menu-contenu p {
     line-height: 1.7;
-}</style>
+}
+
+/* CONTENU PRINCIPAL */
+main {
+    padding: 20px;
+}
+
+section {
+    background: white;
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0002;
+}
+
+button.action {
+    background: #1769c2;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button.action:active {
+    opacity: 0.8;
+}
+</style>
 </head>
 
 <body>
 
-<!-- ÉCRAN DE DÉMARRAGE -->
+<!-- ECRAN DE DEMARRAGE -->
 <div id="ecran-demarrage">
     <img src="TCM_TABERNACLE_icone_rond.png" alt="Logo TCM">
 
-    <h1>TABERNACLE CHRÉTIEN DE MUSOSHI</h1>
+    <h1>TABERNACLE CHRETIEN DE MUSOSHI</h1>
 
     <p>La parole de Dieu pour tous</p>
 
     <div class="chargement"></div>
 </div>
 
-<!-- PAGE PRINCIPALE -->
+<!-- EN-TETE PRINCIPAL -->
 <header>
+
     <img src="TCM_TABERNACLE_icone_rond.png"
-         alt="Logo TCM" class="logo">
+         alt="Logo TCM"
+         class="logo">
 
     <div>
         <h2>TCM TABERNACLE</h2>
         <p>La parole de Dieu pour tous</p>
     </div>
+
+    <button class="menu-bouton"
+            onclick="ouvrirMenu()">
+        ⋮
+    </button>
+
 </header>
 
-
-<button class="menu-bouton" onclick="ouvrirMenu()">
-    ☰ MENU
-</button>
-
+<!-- MENU DEROULANT -->
 <div id="menu-contenu" class="menu-contenu">
 
-<section>
-<h2>Message de bienvenue</h2>
-<p>Bienvenue au Tabernacle Chrétien de Musoshi.
-Que la parole de Dieu vous accompagne et vous bénisse.</p>
-</section>
+    <section>
+        <h2>Message de bienvenue</h2>
+        <p>
+            Bienvenue au Tabernacle Chrétien de Musoshi.
+            Que la parole de Dieu vous accompagne et vous bénisse.
+        </p>
+    </section>
 
-<section>
-<h2>📅 Programme des cultes</h2>
-<p>Mardi : 16h00 - 17h45</p>
-<p>Mercredi : 16h00 - 17h45</p>
-<p>Jeudi : 16h00 - 17h45</p>
-<p>Vendredi : 16h00 - 17h45</p>
-<p>Dimanche : 08h00 - 11h00</p>
-</section>
+    <section>
+        <h2>📅 Programme des cultes</h2>
+        <p>Mardi : 16h00 - 17h45</p>
+        <p>Mercredi : 16h00 - 17h45</p>
+        <p>Jeudi : 16h00 - 17h45</p>
+        <p>Vendredi : 16h00 - 17h45</p>
+        <p>Dimanche : 08h00 - 11h00</p>
+    </section>
 
-<section>
-<h2>Notre adresse</h2>
-<p>Quartier Tabernacle, Sodimico,
-ville de Kasumbalesa, République démocratique du Congo.</p>
-</section>
+    <section>
+        <h2>Notre adresse</h2>
+        <p>
+            Quartier Tabernacle, Sodimico,
+            ville de Kasumbalesa,
+            République démocratique du Congo.
+        </p>
+    </section>
 
 </div>
 
+<!-- PAGE PRINCIPALE -->
 <main>
 
+    <section>
+        <h2>Bienvenue à TCM TABERNACLE</h2>
+        <p>
+            Retrouvez nos prédications,
+            enseignements et messages spirituels.
+        </p>
+    </section>
 
-<section>
-    <h2>Bienvenue à TCM TABERNACLE</h2>
-    <p>Retrouvez nos prédications, enseignements et messages spirituels.</p>
-</section>
+    <section>
+        <h2>Rubrique A : Prédications vidéo</h2>
+        <p>
+            Retrouvez ici nos prédications sur YouTube.
+        </p>
 
-<section>
-    <h2>Rubrique A : Prédications vidéo</h2>
-    <p>Retrouvez ici nos prédications sur YouTube.</p>
+        <button class="action"
+        onclick="window.open('https://youtube.com/@tabernaclechretiendemusosh9687?si=PdPTE1V9_mHoyCOU','_blank')">
+            Voir les vidéos
+        </button>
+    </section>
 
-    <button onclick="window.open('https://youtube.com/@tabernaclechretiendemusosh9687?si=PdPTE1V9_mHoyCOU','_blank')">
-        Voir les vidéos
-    </button>
-</section>
+    <section>
+        <h2>Rubrique B : Audios des prédications</h2>
+        <p>
+            Retrouvez les audios de nos enseignements.
+        </p>
 
-<section>
-    <h2>Rubrique B : Audios des prédications</h2>
-    <p>Retrouvez les audios de nos enseignements.</p>
-
-    <button onclick="window.open('https://chat.whatsapp.com/DwLpIveAmry2EAEjbKdNnj?s=cl&p=a&iam=2','_blank')">
-        Accéder à WhatsApp
-    </button>
-</section>
+        <button class="action"
+        onclick="window.open('https://chat.whatsapp.com/DwLpIveAmry2EAEjbKdNnj?s=cl&p=a&iam=2','_blank')">
+            Accéder à WhatsApp
+        </button>
+    </section>
 
 </main>
 
 <script>
-function ouvrirMenu() {
-    const menu = document.getElementById('menu-contenu');
 
-    if (menu.style.display === 'block') {
-        menu.style.display = 'none';
+/* OUVRIR ET FERMER LE MENU */
+function ouvrirMenu() {
+
+    const menu = document.getElementById("menu-contenu");
+
+    if (menu.style.display === "block") {
+        menu.style.display = "none";
     } else {
-        menu.style.display = 'block';
+        menu.style.display = "block";
     }
 }
 
+/* ECRAN DE DEMARRAGE */
 window.addEventListener("load", function() {
+
     setTimeout(function() {
+
         const ecran = document.getElementById("ecran-demarrage");
+
         ecran.style.opacity = "0";
 
         setTimeout(function() {
             ecran.style.display = "none";
         }, 800);
+
     }, 3000);
+
 });
+
 </script>
 
 </body>
-    </html>
+    </html><!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCM TABERNACLE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f5fa;
+    color: #17243a;
+}
+
+/* ECRAN DE DEMARRAGE */
+#ecran-demarrage {
+    position: fixed;
+    inset: 0;
+    background: #082b55;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease;
+}
+
+#ecran-demarrage img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    border-radius: 50%;
+    animation: tourner 5s linear infinite;
+}
+
+#ecran-demarrage h1 {
+    font-size: 24px;
+}
+
+#ecran-demarrage p {
+    font-size: 16px;
+}
+
+.chargement {
+    width: 40px;
+    height: 40px;
+    border: 4px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: tourner 1s linear infinite;
+    margin-top: 25px;
+}
+
+@keyframes tourner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* EN-TETE */
+header {
+    background: #1769c2;
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    min-height: 120px;
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 3px solid white;
+    padding: 3px;
+    background: white;
+    animation: tourner 5s linear infinite;
+    flex-shrink: 0;
+}
+
+header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+/* BOUTON TROIS POINTS */
+.menu-bouton {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 35px;
+    padding: 5px 12px;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+/* MENU DEROULANT */
+.menu-contenu {
+    display: none;
+    background: #082b55;
+    color: white;
+    padding: 20px;
+}
+
+.menu-contenu section {
+    background: #123d70;
+    color: white;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 12px;
+}
+
+.menu-contenu h2 {
+    color: white;
+}
+
+.menu-contenu p {
+    line-height: 1.7;
+}
+
+/* CONTENU PRINCIPAL */
+main {
+    padding: 20px;
+}
+
+section {
+    background: white;
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0002;
+}
+
+button.action {
+    background: #1769c2;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button.action:active {
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ECRAN DE DEMARRAGE -->
+<div id="ecran-demarrage">
+    <img src="TCM_TABERNACLE_icone_rond.png" alt="Logo TCM">
+
+    <h1>TABERNACLE CHRETIEN DE MUSOSHI</h1>
+
+    <p>La parole de Dieu pour tous</p>
+
+    <div class="chargement"></div>
+</div>
+
+<!-- EN-TETE PRINCIPAL -->
+<header>
+
+    <img src="TCM_TABERNACLE_icone_rond.png"
+         alt="Logo TCM"
+         class="logo">
+
+    <div>
+        <h2>TCM TABERNACLE</h2>
+        <p>La parole de Dieu pour tous</p>
+    </div>
+
+    <button class="menu-bouton"
+            onclick="ouvrirMenu()">
+        ⋮
+    </button>
+
+</header>
+
+<!-- MENU DEROULANT -->
+<div id="menu-contenu" class="menu-contenu">
+
+    <section>
+        <h2>Message de bienvenue</h2>
+        <p>
+            Bienvenue au Tabernacle Chrétien de Musoshi.
+            Que la parole de Dieu vous accompagne et vous bénisse.
+        </p>
+    </section>
+
+    <section>
+        <h2>📅 Programme des cultes</h2>
+        <p>Mardi : 16h00 - 17h45</p>
+        <p>Mercredi : 16h00 - 17h45</p>
+        <p>Jeudi : 16h00 - 17h45</p>
+        <p>Vendredi : 16h00 - 17h45</p>
+        <p>Dimanche : 08h00 - 11h00</p>
+    </section>
+
+    <section>
+        <h2>📍Notre adresse</h2>
+        <p>
+            Quartier Tabernacle, Sodimico,
+            ville de Kasumbalesa,
+            République démocratique du Congo.
+        </p>
+    </section>
+
+</div>
+
+<!-- PAGE PRINCIPALE -->
+<main>
+
+    <section>
+        <h2>Bienvenue à TCM TABERNACLE</h2>
+        <p>
+            Retrouvez nos prédications,
+            enseignements et messages spirituels.
+        </p>
+    </section>
+
+    <section>
+        <h2>Rubrique A : Prédications vidéo</h2>
+        <p>
+            Retrouvez ici nos prédications sur YouTube.
+        </p>
+
+        <button class="action"
+        onclick="window.open('https://youtube.com/@tabernaclechretiendemusosh9687?si=PdPTE1V9_mHoyCOU','_blank')">
+            Voir les vidéos
+        </button>
+    </section>
+
+    <section>
+        <h2>Rubrique B : Audios des prédications</h2>
+        <p>
+            Retrouvez les audios de nos enseignements.
+        </p>
+
+        <button class="action"
+        onclick="window.open('https://chat.whatsapp.com/DwLpIveAmry2EAEjbKdNnj?s=cl&p=a&iam=2','_blank')">
+            Accéder à WhatsApp
+        </button>
+    </section>
+
+</main>
+
+<script>
+
+/* OUVRIR ET FERMER LE MENU */
+function ouvrirMenu() {
+
+    const menu = document.getElementById("menu-contenu");
+
+    if (menu.style.display === "block") {
+        menu.style.display = "none";
+    } else {
+        menu.style.display = "block";
+    }
+}
+
+/* ECRAN DE DEMARRAGE */
+window.addEventListener("load", function() {
+
+    setTimeout(function() {
+
+        const ecran = document.getElementById("ecran-demarrage");
+
+        ecran.style.opacity = "0";
+
+        setTimeout(function() {
+            ecran.style.display = "none";
+        }, 800);
+
+    }, 3000);
+
+});
+
+</script>
+
+</body>
+            </html>
